@@ -25,15 +25,15 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild archive \
-            -project Guradoon.xcodeproj \
-            -scheme Guradoon \
+            -project Guardoon.xcodeproj \
+            -scheme Guardoon \
             -destination 'generic/platform=iOS' \
             -configuration Release \
             -archivePath /tmp/G.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             2>&1 | tee /tmp/archive.log
           rm -rf /tmp/Payload && mkdir -p /tmp/Payload
-          cp -R /tmp/G.xcarchive/Products/Applications/Guradoon.app /tmp/Payload/
+          cp -R /tmp/G.xcarchive/Products/Applications/Guardoon.app /tmp/Payload/
           cd /tmp && zip -qry Guardoon.ipa Payload
           ls -lh /tmp/Guardoon.ipa
           echo "=== bundles ==="
