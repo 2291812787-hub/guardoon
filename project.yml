@@ -30,8 +30,6 @@ targets:
         embed: true
       - target: ShieldConfigExt
         embed: true
-      - target: ShieldActionExt
-        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard
@@ -64,18 +62,4 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.shield
         CODE_SIGN_ENTITLEMENTS: Sources/ShieldExt/ShieldExt.entitlements
-        SKIP_INSTALL: YES
-
-  ShieldActionExt:
-    type: app-extension
-    platform: iOS
-    sources:
-      - Sources/ShieldActionExt
-      - Sources/Core
-    info:
-      path: Infos/ShieldActionExt.plist
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.shieldaction
-        CODE_SIGN_ENTITLEMENTS: Sources/ShieldActionExt/ShieldActionExt.entitlements
         SKIP_INSTALL: YES
