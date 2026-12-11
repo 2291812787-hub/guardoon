@@ -1,0 +1,94 @@
+name: Guardoon
+
+options:
+  bundleIdPrefix: top.webchangming
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_IDENTITY: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  Guardoon:
+    type: application
+    platform: iOS
+    sources:
+      - Sources/Guardoon
+      - Sources/Core
+    dependencies:
+      - target: MonitorExt
+        embed: true
+      - target: ShieldConfigExt
+        embed: true
+      - target: ShieldActionExt
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 守时
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Sources/Guardoon/Guardoon.entitlements
+
+  MonitorExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/MonitorExt
+      - Sources/Core
+    info:
+      NSExtension:
+        NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.monitor
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 守时监控
+        CODE_SIGN_ENTITLEMENTS: Sources/MonitorExt/MonitorExt.entitlements
+        SKIP_INSTALL: YES
+
+  ShieldConfigExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/ShieldExt/ShieldConfig.swift
+      - Sources/Core
+    info:
+      NSExtension:
+        NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+        NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.shield
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 守时屏蔽
+        CODE_SIGN_ENTITLEMENTS: Sources/ShieldExt/ShieldExt.entitlements
+        SKIP_INSTALL: YES
+
+  ShieldActionExt:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/ShieldActionExt
+      - Sources/Core
+    info:
+      NSExtension:
+        NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-action-service
+        NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldAction
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.shieldaction
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 守时动作
+        CODE_SIGN_ENTITLEMENTS: Sources/ShieldActionExt/ShieldActionExt.entitlements
+        SKIP_INSTALL: YES

@@ -1,0 +1,55 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ipa:
+    name: 无签名 IPA
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+      - name: 生成工程
+        run: xcodegen generate
+      - name: 归档
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project Guradoon.xcodeproj \
+            -scheme Guradoon \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -archivePath /tmp/G.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee /tmp/archive.log
+          rm -rf /tmp/Payload && mkdir -p /tmp/Payload
+          cp -R /tmp/G.xcarchive/Products/Applications/Guradoon.app /tmp/Payload/
+          cd /tmp && zip -qry Guardoon.ipa Payload
+          ls -lh /tmp/Guardoon.ipa
+          echo "=== bundles ==="
+          find /tmp/Payload -name "*.appex" -maxdepth 4
+          echo "=== entitlements 存在? ==="
+          find /tmp/Payload -name "*.entitlements" -o -name "embedded*" | head
+      - name: 回报失败原因
+        if: failure()
+        run: |
+          echo "--- errors ---"
+          grep -m 60 -E "error:|The following build commands failed" /tmp/archive.log 2>/dev/null | sed 's|/Users/runner/work/[^/]*/[^/]*/||g' | head -70
+          echo "--- tail ---"
+          tail -40 /tmp/archive.log
+      - name: 上传 IPA
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: /tmp/Guardoon.ipa
