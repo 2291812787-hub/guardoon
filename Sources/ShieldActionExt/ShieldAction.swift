@@ -4,28 +4,28 @@ import ManagedSettings
 /// 屏蔽页上的按钮回调。
 ///
 /// 真实签名（来自 CI 编译器报错里打印的 SDK 声明，别再凭记忆写）：
-///   open func handle(action: ShieldAction, for application: ApplicationToken, completionHandler: @escaping (ShieldActionResponse) -> Void)
-///   open func handle(action: ShieldAction, for category: ActivityCategoryToken, completionHandler: ...)
-///   open func handle(action: ShieldAction, for webDomain: WebDomainToken, completionHandler: ...)
+///   open func handle(action: ShieldAction, for application: Token<Application>, completionHandler: @escaping (ShieldActionResponse) -> Void)
+///   open func handle(action: ShieldAction, for category: Token<ActivityCategory>, completionHandler: ...)
+///   open func handle(action: ShieldAction, for webDomain: Token<WebDomain>, completionHandler: ...)
 ///
 /// 注意第二个参数的外部标签就是 application / category / webDomain，
 /// 不是统一的 `for _`。写错就报 "does not override any method from its superclass"。
 final class ShieldAction: ShieldActionDelegate {
 
     override func handle(action: ShieldAction,
-                         for application: ApplicationToken,
+                         for application: Token<Application>,
                          completionHandler: @escaping (ShieldActionResponse) -> Void) {
         respond(action, completionHandler)
     }
 
     override func handle(action: ShieldAction,
-                         for category: ActivityCategoryToken,
+                         for category: Token<ActivityCategory>,
                          completionHandler: @escaping (ShieldActionResponse) -> Void) {
         respond(action, completionHandler)
     }
 
     override func handle(action: ShieldAction,
-                         for webDomain: WebDomainToken,
+                         for webDomain: Token<WebDomain>,
                          completionHandler: @escaping (ShieldActionResponse) -> Void) {
         respond(action, completionHandler)
     }
