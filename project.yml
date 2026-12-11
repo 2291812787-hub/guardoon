@@ -23,6 +23,8 @@ targets:
     sources:
       - Sources/Guardoon
       - Sources/Core
+    info:
+      path: Infos/App.plist
     dependencies:
       - target: MonitorExt
         embed: true
@@ -33,12 +35,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: 守时
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: Sources/Guardoon/Guardoon.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
 
   MonitorExt:
     type: app-extension
@@ -47,13 +45,10 @@ targets:
       - Sources/MonitorExt
       - Sources/Core
     info:
-      NSExtension:
-        NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+      path: Infos/MonitorExt.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.monitor
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: 守时监控
         CODE_SIGN_ENTITLEMENTS: Sources/MonitorExt/MonitorExt.entitlements
         SKIP_INSTALL: YES
 
@@ -64,14 +59,10 @@ targets:
       - Sources/ShieldExt/ShieldConfig.swift
       - Sources/Core
     info:
-      NSExtension:
-        NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
-        NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfig
+      path: Infos/ShieldConfigExt.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.shield
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: 守时屏蔽
         CODE_SIGN_ENTITLEMENTS: Sources/ShieldExt/ShieldExt.entitlements
         SKIP_INSTALL: YES
 
@@ -82,13 +73,9 @@ targets:
       - Sources/ShieldActionExt
       - Sources/Core
     info:
-      NSExtension:
-        NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-action-service
-        NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldAction
+      path: Infos/ShieldActionExt.plist
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: top.webchangming.focusguard.shieldaction
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: 守时动作
         CODE_SIGN_ENTITLEMENTS: Sources/ShieldActionExt/ShieldActionExt.entitlements
         SKIP_INSTALL: YES
