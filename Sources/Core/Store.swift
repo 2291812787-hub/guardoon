@@ -66,9 +66,16 @@ enum Store {
         }
         store.shield.applications = hit.group.selection.applicationTokens.isEmpty
             ? nil : hit.group.selection.applicationTokens
-        store.shield.applicationCategories = hit.group.selection.categoryTokens.isEmpty
-            ? nil : .specific(hit.group.selection.categoryTokens, except: hit.group.selection.applicationTokens)
-        store.shield.webDomains = hit.group.selection.webDomainTokens
+        if hit.group.selection.categoryTokens.isEmpty {
+            store.shield.applicationCategories = nil
+        } else {
+            store.shield.applicationCategories = .specific(
+                hit.group.selection.categoryTokens,
+                except: hit.group.selection.applicationTokens
+            )
+        }
+        store.shield.webDomains = hit.group.selection.webDomainTokens.isEmpty
+            ? nil : hit.group.selection.webDomainTokens
         defaults.set(hit.group.id.uuidString, forKey: shieldGroupKey)
     }
 
