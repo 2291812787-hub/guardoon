@@ -3,7 +3,8 @@
 //  Guardoon
 //
 //  ShieldActionDelegate implementation for the shield extension.
-//  The system only calls the WebDomainToken variant, so that's what we implement.
+//  ShieldActionDelegate is a protocol, not a class, so we conform to it
+//  without using 'override'. The system calls the WebDomainToken variant.
 //
 
 import ManagedSettings
@@ -11,9 +12,9 @@ import Foundation
 
 final class ShieldAction: ShieldActionDelegate {
     
-    override func handle(action: ShieldAction,
-                         for webDomain: WebDomainToken,
-                         completionHandler: @escaping (ShieldActionResponse) -> Void) {
+    func handle(action: ShieldAction,
+                for webDomain: WebDomainToken,
+                completionHandler: @escaping (ShieldActionResponse) -> Void) {
         switch action {
         case .primaryButtonPressed:
             if let hit = Store.load().blockingNow() {
